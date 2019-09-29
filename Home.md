@@ -41,6 +41,7 @@ Funciona exactamente igual que el corrimiento a la derecha pero la concatenació
 
 **Load:**
 Se tiene una entrada, que es el dato a cargar y se guarda en una salida que se conecta a los LEDS de la FPGA.
+
 **Multiplexor (mux_ALU):**
 Para el multiplexor se tienen 7 entradas, 6 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
 
