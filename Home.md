@@ -8,7 +8,7 @@ Se desarrolló una ALU que cuenta con los siguientes módulos: sumador, compleme
 #  Descripción de la caja funcional: 
  ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/ALU.png) 
 # Datapath:
-![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/datapath.png)
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/DATAPATH1.png)
 #  Descripción estructural: 
 ### Operador:
 
