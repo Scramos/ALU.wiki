@@ -23,10 +23,10 @@ En este caso se guardan los valores en dato1 y dato 2, con estos se realiza la o
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* - bits [7:5]: opcode
-* - bit [4]: define el registro en donde se va a guardar el resultado
-* - bits [3:2]: escoge los registros con cuyos datos se va a hacer la operación
-* - bits [1:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3:2]: escoge los registros con cuyos datos se va a hacer la operación
+* bits [1:0]: bits despreciables
 
 
 **Complemento:**
