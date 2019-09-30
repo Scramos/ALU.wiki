@@ -1,6 +1,6 @@
 # **ALU**
 # Introducción:
-Se desarrolló una ALU que cuenta con los siguientes módulos: sumador, complemento, comparador de dos números, corrimiento a la izquierda, corrimiento a la derecha, load y save. Además tiene también un decodificador, un multiplexor y un banco de registros.
+Se desarrolló una ALU que cuenta con los siguientes módulos: sumador, complemento, comparador de dos números, corrimiento a la izquierda, corrimiento a la derecha, load y save. Además tiene también un multiplexor y un banco de registros.
 
  
 #  Diagrama de flujo:
@@ -9,7 +9,7 @@ Se desarrolló una ALU que cuenta con los siguientes módulos: sumador, compleme
  ![](https://github.com/Scramos/ALU/blob/master/m%C3%B3dulos/diagrama_estructural1.PNG) 
 #  Descripción estructural: 
 ### Operador:
-Este módulo contiene todas las operaciones que se van a realizar y un multiplexor que se encarga de escoger la señal a guardar. Se accede a estas operaciones por medio de un case que se encarga de leer el opcode que le entrega en la instrucción de 8 bits y realiza las operaciones con los datos recibidos del Banco de Registros (A y B), cada uno de 4 bits; además se tiene una entrada de reloj (clk) que coordina el funcionamiento de el case y el multiplexor.
+Este módulo contiene todas las operaciones que se van a realizar y un multiplexor que se encarga de escoger la señal a guardar. Se accede a estas operaciones por medio de un case que se encarga de leer el opcode que le entrega la instrucción de 8 bits y realiza las operaciones con los datos recibidos del Banco de Registros (A y B), cada uno de 4 bits; además se tiene una entrada de reloj (clk) que coordina el funcionamiento de el case y el multiplexor y tres salidas, rd, dato_mux y dato_outlo.
 
 En el case se tienen las siguientes operaciones:
 
@@ -23,10 +23,10 @@ En este caso se guardan los valores en dato1 y dato 2, con estos se realiza la o
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3:2]: escoge los registros con cuyos datos se va a hacer la operación
-* bits [1:0]: bits despreciables
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3:2]: escoge los registros con cuyos datos se va a hacer la operación.
+* bits [1:0]: bits despreciables.
 
 
 **Complemento:**
@@ -37,23 +37,36 @@ A esta operación sólo le entra un dato, que se guarda en un registro; a este r
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3]: escoge el registro al cuál se le va a aplicar el complemento
-* bits [2:0]: bits despreciables
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3]: escoge el registro al cuál se le va a aplicar el complemento.
+* bits [2:0]: bits despreciables.
 
-**Comparador de mayor (cmm):** 
+**Corrimiento a la izquierda (sl):**
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/l_shift.png?raw=true)
 
-![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/ins_a_mayor_b.png?raw=true)
 
-A este operación le entran dos datos A y B que se guardan en los registros dato1 y dato2, se realiza la comparación; en caso de que A sea mayor a B se guarda en la salida dato_outcmm un 1, en caso contrario se guarda 0 y es una entrada en el multiplexor.
+Se tiene un dato de entrada que se guarda en un registro, a este registro de cuatro bits se le concatena en el bit menos significativo un cero. Y esto se guarda en el registro dato_outsl que es una entrada en el multiplexor.
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
-* bits [1:0]: bits despreciables
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3]: escoge el registro al cual se le va a hacer el corrimiento.
+* bits [2:0]: bits despreciables.
+
+**Corrimiento a la derecha: (sr)** 
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/r_shift.png?raw=true)
+
+Funciona exactamente igual que el corrimiento a la izquierda pero la concatenación se hace en el bit más significativo; y se guarda en al salida dato_outsr que es un entrada en el multiplexor.
+
+Para este caso, los bits de la instrucción se distribuyen así:
+
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3]: escoge el registro al cual se le va a hacer el corrimiento.
+* bits [2:0]: bits despreciables.
 
 **Comparador de igualdad (cmi):**
 
@@ -65,46 +78,35 @@ En caso de que sean iguales se guardará en la salida dato_outcmi 1, en el caso 
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
-* bits [1:0]: bits despreciables
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación.
+* bits [1:0]: bits despreciables.
 
-**Corrimiento a la derecha (sl):**
 
-![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/r_shift.png?raw=true)
+**Comparador de mayor (cmm):** 
 
-Se tiene un dato de entrada que se guarda en un registro, a este registro de cuatro bits se le concatena en el bit menos significativo un cero. Y esto se guarda en el registro dato_outsl que es una entrada en el multiplexor.
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/ins_a_mayor_b.png?raw=true)
 
-Para este caso, los bits de la instrucción se distribuyen así:
-
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3]: escoge el registro al cual se le va a hacer el corrimiento
-* bits [2:0]: bits despreciables
-
-**Corrimiento a la izquierda: (sr)** 
-
-![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/l_shift.png?raw=true)
-
-Funciona exactamente igual que el corrimiento a la derecha pero la concatenación se hace en el bit más significativo; y se guarda en al salida dato_outsr que es un entrada en el multiplexor.
+A este operación le entran dos datos A y B que se guardan en los registros dato1 y dato2, se realiza la comparación; en caso de que A sea mayor a B se guarda en la salida dato_outcmm un 1, en caso contrario se guarda 0 y es una entrada en el multiplexor.
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3]: escoge el registro al cual se le va a hacer el corrimiento
-* bits [2:0]: bits despreciables
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación.
+* bits [1:0]: bits despreciables.
+
 
 **Save:**
-
+A este operador le entran directamente los datos de la instrucción (los últimos 4 bits) y lo guarda en una variablede salida de 4 bits.
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/save.png?raw=true)
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro en donde se va a guardar el resultado
-* bits [3:0]: en estos bits está el dato que se requiere guardar
+* bits [7:5]: opcode.
+* bit [4]: define el registro en donde se va a guardar el resultado.
+* bits [3:0]: en estos bits está el dato que se requiere guardar.
 
 **Load:**
 
@@ -114,12 +116,12 @@ Se tiene una entrada, que es el dato a cargar y se guarda en una salida que se c
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-* bits [7:5]: opcode
-* bit [4]: define el registro con el dato a mostrar
-* bits [3:0]: bits despreciables
+* bits [7:5]: opcode.
+* bit [4]: define el registro con el dato a mostrar.
+* bits [3:0]: bits despreciables.
 
 **Multiplexor (mux_ALU):**
-Para el multiplexor se tienen 7 entradas, 6 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
+Para el multiplexor se tienen 8 entradas,7 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
 
 ### Banco de registros (Register_ALU): 
 
