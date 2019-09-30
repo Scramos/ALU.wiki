@@ -16,6 +16,7 @@ En el case se tienen las siguientes operaciones:
 **Sumador:**
 
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/ins_suma.png?raw=true)
+
 Este módulo recibe dos señales de entrada A y B que se guardan en un registro cada uno y entrega una entrada de salida. 
 
 En este caso se guardan los valores en dato1 y dato 2, con estos se realiza la operación y se guarda el valor en el registro dato_outsum y es una entrada en el multiplexor. 
