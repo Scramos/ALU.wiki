@@ -37,10 +37,10 @@ A esta operación sólo le entra un dato, que se guarda en un registro; a este r
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro en donde se va a guardar el resultado
-*bits [3]: escoge el registro al cuál se le va a aplicar el complemento
-*bits [2:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3]: escoge el registro al cuál se le va a aplicar el complemento
+* bits [2:0]: bits despreciables
 
 **Comparador de mayor (cmm):** 
 
@@ -50,10 +50,10 @@ A este operación le entran dos datos A y B que se guardan en los registros dato
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro en donde se va a guardar el resultado
-*bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
-*bits [1:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
+* bits [1:0]: bits despreciables
 
 **Comparador de igualdad (cmi):**
 
@@ -65,10 +65,10 @@ En caso de que sean iguales se guardará en la salida dato_outcmi 1, en el caso 
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro en donde se va a guardar el resultado
-*bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
-*bits [1:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
+* bits [1:0]: bits despreciables
 
 **Corrimiento a la derecha (sl):**
 
@@ -78,10 +78,10 @@ Se tiene un dato de entrada que se guarda en un registro, a este registro de cua
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro en donde se va a guardar el resultado
-*bits [3]: escoge el registro al cual se le va a hacer el corrimiento
-*bits [2:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3]: escoge el registro al cual se le va a hacer el corrimiento
+* bits [2:0]: bits despreciables
 
 **Corrimiento a la izquierda: (sr)** 
 
@@ -91,10 +91,10 @@ Funciona exactamente igual que el corrimiento a la derecha pero la concatenació
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro en donde se va a guardar el resultado
-*bits [3]: escoge el registro al cual se le va a hacer el corrimiento
-*bits [2:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3]: escoge el registro al cual se le va a hacer el corrimiento
+* bits [2:0]: bits despreciables
 
 **Save:**
 
@@ -102,9 +102,9 @@ Para este caso, los bits de la instrucción se distribuyen así:
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro en donde se va a guardar el resultado
-*bits [3:0]: en estos bits está el dato que se requiere guardar
+* bits [7:5]: opcode
+* bit [4]: define el registro en donde se va a guardar el resultado
+* bits [3:0]: en estos bits está el dato que se requiere guardar
 
 **Load:**
 
@@ -114,9 +114,9 @@ Se tiene una entrada, que es el dato a cargar y se guarda en una salida que se c
 
 Para este caso, los bits de la instrucción se distribuyen así:
 
-*bits [7:5]: opcode
-*bit [4]: define el registro con el dato a mostrar
-*bits [3:0]: bits despreciables
+* bits [7:5]: opcode
+* bit [4]: define el registro con el dato a mostrar
+* bits [3:0]: bits despreciables
 
 **Multiplexor (mux_ALU):**
 Para el multiplexor se tienen 7 entradas, 6 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
