@@ -35,11 +35,25 @@ Para este caso, los bits de la instrucción se distribuyen así:
 
 A esta operación sólo le entra un dato, que se guarda en un registro; a este registro se le realiza un corrimiento y luego se guarda en el registro de salida data_outcomp y es una entrada en el multiplexor.
 
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3]: escoge el registro al cuál se le va a aplicar el complemento
+*bits [2:0]: bits despreciables
+
 **Comparador de mayor (cmm):** 
 
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/ins_a_mayor_b.png?raw=true)
 
-A este operación le entran dos datos A y B que se guardan en los registros dato1 y dato2, se realiza la comparación; en caso de que A sea mayor a B se guarda en la salida dato_outcmm un 1, en caso contrario se guarda 0 y es una entrada en el multiplexor. 
+A este operación le entran dos datos A y B que se guardan en los registros dato1 y dato2, se realiza la comparación; en caso de que A sea mayor a B se guarda en la salida dato_outcmm un 1, en caso contrario se guarda 0 y es una entrada en el multiplexor.
+
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
+*bits [1:0]: bits despreciables
 
 **Comparador de igualdad (cmi):**
 
@@ -49,11 +63,25 @@ Funciona de la misma manera que el comparador de mayor sin embargo, lo que los d
 
 En caso de que sean iguales se guardará en la salida dato_outcmi 1, en el caso contrario se entregará un 0 y es una entrada en el multiplexor.
 
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3:2]: escoge los registros con cuyos datos se va a hacer la comparación
+*bits [1:0]: bits despreciables
+
 **Corrimiento a la derecha (sl):**
 
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/r_shift.png?raw=true)
 
 Se tiene un dato de entrada que se guarda en un registro, a este registro de cuatro bits se le concatena en el bit menos significativo un cero. Y esto se guarda en el registro dato_outsl que es una entrada en el multiplexor.
+
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3]: escoge el registro al cual se le va a hacer el corrimiento
+*bits [2:0]: bits despreciables
 
 **Corrimiento a la izquierda: (sr)** 
 
@@ -61,15 +89,34 @@ Se tiene un dato de entrada que se guarda en un registro, a este registro de cua
 
 Funciona exactamente igual que el corrimiento a la derecha pero la concatenación se hace en el bit más significativo; y se guarda en al salida dato_outsr que es un entrada en el multiplexor.
 
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3]: escoge el registro al cual se le va a hacer el corrimiento
+*bits [2:0]: bits despreciables
+
 **Save:**
 
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/save.png?raw=true)
+
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3:0]: en estos bits está el dato que se requiere guardar
 
 **Load:**
 
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/load.png?raw=true)
 
 Se tiene una entrada, que es el dato a cargar y se guarda en una salida que se conecta a los LEDS de la FPGA.
+
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro con el dato a mostrar
+*bits [3:0]: bits despreciables
 
 **Multiplexor (mux_ALU):**
 Para el multiplexor se tienen 7 entradas, 6 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
