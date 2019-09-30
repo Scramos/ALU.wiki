@@ -125,4 +125,4 @@ Para el multiplexor se tienen 8 entradas,7 registros y el clk. El multiplexor ve
 
 ### Banco de registros (Register_ALU): 
 
-
+El banco de registros tiene la función de, dependiendo de qué operación se esté ejecutando, guardar datos entrantes o enviar datos ya guardados. para esto utiliza una señal de lectura (rd), y unos registros internos cuya tarea es recibir la información de posiciones de memoria y asignar estas posiciones a las salidas (data_A, data_B) o en el caso de lectura, al registro en el cula se va a guardar la información.
