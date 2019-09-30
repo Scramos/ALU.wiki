@@ -124,7 +124,8 @@ Para este caso, los bits de la instrucción se distribuyen así:
 * bits [3:0]: bits despreciables.
 
 **Multiplexor (mux_ALU):**
-Para el multiplexor se tienen 8 entradas,7 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
+Para el multiplexor se tienen 8 entradas, 6 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros.
+Además guarda un uno en done, cuando ya se ha hecho la multiplexación.  
 
 ### Banco de registros (Register_ALU): 
 
