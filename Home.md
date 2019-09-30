@@ -12,7 +12,7 @@ Se desarrolló una ALU que cuenta con los siguientes módulos: sumador, compleme
 
 ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/Operaciones.png?raw=true)
 
-Este módulo contiene todas las operaciones que se van a realizar y un multiplexor que se encarga de escoger la señal a guardar. Se accede a estas operaciones por medio de un case que se encarga de leer el opcode que le entrega la instrucción de 8 bits y realiza las operaciones con los datos recibidos del Banco de Registros (A y B), cada uno de 4 bits; además se tiene una entrada de reloj (clk) que coordina el funcionamiento de el case y el multiplexor y tres salidas, rd, dato_mux y dato_outlo.
+Este módulo contiene todas las operaciones que se van a realizar y un multiplexor que se encarga de escoger la señal a guardar. Se accede a estas operaciones por medio de un case que se encarga de leer el opcode que le entrega la instrucción de 8 bits y realiza las operaciones con los datos recibidos del Banco de Registros (A y B), cada uno de 4 bits; además se tiene una entrada de reloj (clk) que coordina el funcionamiento de el case, un rd, un init y el multiplexor y tres salidas, done, dato_mux y dato_outlo.
 
 En el case se tienen las siguientes operaciones:
 
