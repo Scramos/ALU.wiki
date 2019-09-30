@@ -9,6 +9,9 @@ Se desarrolló una ALU que cuenta con los siguientes módulos: sumador, compleme
  ![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/ALU.png) 
 #  Descripción estructural: 
 ### Operador:
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/Operaciones.png?raw=true)
+
 Este módulo contiene todas las operaciones que se van a realizar y un multiplexor que se encarga de escoger la señal a guardar. Se accede a estas operaciones por medio de un case que se encarga de leer el opcode que le entrega la instrucción de 8 bits y realiza las operaciones con los datos recibidos del Banco de Registros (A y B), cada uno de 4 bits; además se tiene una entrada de reloj (clk) que coordina el funcionamiento de el case y el multiplexor y tres salidas, rd, dato_mux y dato_outlo.
 
 En el case se tienen las siguientes operaciones:
@@ -124,5 +127,7 @@ Para este caso, los bits de la instrucción se distribuyen así:
 Para el multiplexor se tienen 8 entradas,7 registros y el clk. El multiplexor verifica en opcode de la instrucción y con eso guarda el dato se salida de la operación en una salida (dato_mux), que posteriormente va al banco de registros. 
 
 ### Banco de registros (Register_ALU): 
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/banco_reg.png?raw=true)
 
 El banco de registros tiene la función de, dependiendo de qué operación se esté ejecutando, guardar datos entrantes o enviar datos ya guardados. para esto utiliza una señal de lectura (rd), y unos registros internos cuya tarea es recibir la información de posiciones de memoria y asignar estas posiciones a las salidas (data_A, data_B) o en el caso de lectura, al registro en el cula se va a guardar la información.
