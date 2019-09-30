@@ -23,26 +23,45 @@ En este caso se guardan los valores en dato1 y dato 2, con estos se realiza la o
 
 
 **Complemento:**
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/inverter.png?raw=true)
+
 A esta operación sólo le entra un dato, que se guarda en un registro; a este registro se le realiza un corrimiento y luego se guarda en el registro de salida data_outcomp y es una entrada en el multiplexor.
 
 **Comparador de mayor (cmm):** 
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/ins_a_mayor_b.png?raw=true)
+
 A este operación le entran dos datos A y B que se guardan en los registros dato1 y dato2, se realiza la comparación; en caso de que A sea mayor a B se guarda en la salida dato_outcmm un 1, en caso contrario se guarda 0 y es una entrada en el multiplexor. 
 
 **Comparador de igualdad (cmi):**
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/ins_a_igual_b.png?raw=true)
+
 Funciona de la misma manera que el comparador de mayor sin embargo, lo que los distingue es que la comparación entre los números se realiza es si son iguales o no. 
 
 En caso de que sean iguales se guardará en la salida dato_outcmi 1, en el caso contrario se entregará un 0 y es una entrada en el multiplexor.
 
 **Corrimiento a la derecha (sl):**
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/r_shift.png?raw=true)
+
 Se tiene un dato de entrada que se guarda en un registro, a este registro de cuatro bits se le concatena en el bit menos significativo un cero. Y esto se guarda en el registro dato_outsl que es una entrada en el multiplexor.
 
 **Corrimiento a la izquierda: (sr)** 
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/l_shift.png?raw=true)
+
 Funciona exactamente igual que el corrimiento a la derecha pero la concatenación se hace en el bit más significativo; y se guarda en al salida dato_outsr que es un entrada en el multiplexor.
 
 **Save:**
 
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/save.png?raw=true)
 
 **Load:**
+
+![](https://github.com/Scramos/ALU/blob/master/Segunda%20entrega/instrucciones/load.png?raw=true)
+
 Se tiene una entrada, que es el dato a cargar y se guarda en una salida que se conecta a los LEDS de la FPGA.
 
 **Multiplexor (mux_ALU):**
