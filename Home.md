@@ -19,7 +19,14 @@ En el case se tienen las siguientes operaciones:
 
 Este módulo recibe dos señales de entrada A y B que se guardan en un registro cada uno y entrega una entrada de salida. 
 
-En este caso se guardan los valores en dato1 y dato 2, con estos se realiza la operación y se guarda el valor en el registro dato_outsum y es una entrada en el multiplexor. 
+En este caso se guardan los valores en dato1 y dato 2, con estos se realiza la operación y se guarda el valor en el registro dato_outsum y es una entrada en el multiplexor.
+
+Para este caso, los bits de la instrucción se distribuyen así:
+
+*bits [7:5]: opcode
+*bit [4]: define el registro en donde se va a guardar el resultado
+*bits [3:2]: escoge los registros con cuyos datos se va a hacer la operación
+*bits [1:0]: bits despreciables
 
 
 **Complemento:**
